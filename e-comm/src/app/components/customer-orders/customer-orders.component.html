@@ -1,0 +1,28 @@
+<p class="page-heading">Your Orders</p>
+
+<div class="cart-container">
+  @for (order of orders; track $index) {
+    <div class="order-block">
+      <h3 class="order-title">Order #{{ order._id }} - {{ order.date | date:'mediumDate' }}</h3>
+      <p>Order Status:       <span class="price-old">${{ order.status }}</span>      </p>
+
+      @for (item of order.items; track $index) {
+        <div class="cart-item">
+          <img [src]="'https://picsum.photos/400/240?random=' + $index" alt="Product" class="item-image" />
+          <div class="item-info">
+            <h4 class="product-name">{{ item.product.name }}</h4>
+            <div class="price-row">
+              <span class="price-new">${{ getSellingPrice(item) }}</span>
+              <span class="price-old">${{ item.product.price }}</span>
+              
+            </div>
+            <div class="total">
+              Quantity: <strong>{{ item.quantity }}</strong><br />
+              Total: <strong>${{ getSellingPrice(item) * item.quantity }}</strong>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

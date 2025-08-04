@@ -1,0 +1,39 @@
+<div style="display: flex; justify-content: center; margin-top: 50px;">
+    <div style="width: 100%; max-width: 500px; padding: 25px;">
+        @if (isEdit) {
+            <h1 style="text-align: center;">Edit Category</h1>
+        }@else {
+            <h1 style="text-align: center;">Add Category</h1>
+        }
+     
+  
+      <form >
+        <mat-form-field appearance="fill" style="width: 100%;">
+          <mat-label>Category Name</mat-label>
+          <input
+            matInput
+            name="name"
+            [(ngModel)]="category.name"
+            required
+            #nameInput="ngModel"
+          />
+        
+        </mat-form-field>
+  
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            @if (!isEdit) {
+                <button mat-raised-button color="primary" type="button" (click)="add()" [disabled]="!category.name">
+                    Submit
+                  </button>
+            }@else {
+                <button mat-raised-button color="warn" type="button" (click)="update()">
+                    Update
+                  </button>
+            }
+          
+          
+        </div>
+      </form>
+    </div>
+  </div>
+  

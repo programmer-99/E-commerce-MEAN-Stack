@@ -1,0 +1,50 @@
+<header>
+  <!-- First line -->
+  <div class="top-bar">
+    <div class="logo" routerLink="">ShopLogo</div>
+
+    <div class="search-container">
+      <input type="text" placeholder="Search products..." (keyup.enter)="onSearch($event)" [(ngModel)]="searchTerm">
+    </div>
+
+    @if (authService.isAdmin) {
+    <a routerLink="/admin" class="profile-link">{{authService.userName}}</a>
+
+    }@else{
+    <a href="#" class="profile-link">{{authService.userName}}</a>
+
+    }
+    @if (authService.isLoggedIn ) {
+      @if(!authService.isAdmin){
+        <a routerLink="/wishlist" class="profile-link" >Wishlist<mat-icon>favorite</mat-icon></a>
+        <a routerLink="/shopping-cart" class="profile-link" ><mat-icon>shopping_cart</mat-icon></a>
+        <a routerLink="/customer-orders" class="profile-link" >Orders</a>
+      }
+
+
+
+
+    <a class="profile-link" (click)="logout()">LogOut</a>
+
+    }@else {
+    <a [routerLink]="'/login'" class="profile-link">Log in</a>
+    <a [routerLink]="'/register'" class="profile-link">Register </a>
+
+    }
+
+  </div>
+
+  <!-- Second line -->
+  @if (authService.isLoggedIn) {
+  <nav class="category-menu">
+    <ul>
+      @for (category of categoryList; track $index) {
+      <li (click)="searchCategory(category._id)" class="cursor-pointer"><a>{{category.name}}</a></li>
+
+      }
+
+    </ul>
+  </nav>
+  }
+
+</header>

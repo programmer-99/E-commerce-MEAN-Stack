@@ -1,0 +1,23 @@
+<mat-card class="profile-card">
+    <div class="profile-header">
+      <img src="https://i.pravatar.cc/100" alt="Profile" class="profile-avatar" />
+      <h2 class="profile-title">Customer Profile</h2>
+    </div>
+  
+    <mat-divider></mat-divider>
+  
+    <mat-card-content style="padding-top: 45px;">
+      <form>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput [value]="authService.userName" disabled>
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [value]="authService.userEmail" disabled>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+  

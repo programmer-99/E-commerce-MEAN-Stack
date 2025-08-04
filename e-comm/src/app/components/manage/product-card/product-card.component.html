@@ -1,0 +1,34 @@
+<div class="card">
+    <img class="card-image" [src]="product.images[0] || 'https://picsum.photos/400/240?random=1'"
+        [routerLink]="'/product/'+product._id" alt="Beautiful landscape">
+    <div class="card-body">
+        <h2 class="card-title">{{product.name}}</h2>
+        <p class="card-subtitle">{{product.description}}</p>
+        <p class="card-content">
+            {{product.shorDescription}} <br>
+            PKR {{product.price}}
+        </p>
+        <div style="display: flex;">
+            <button mat-fab color="warn" (click)="addToWishList(product)">
+                @if(isInWishList(product)){
+                <mat-icon>favorite</mat-icon>
+
+                }@else{
+                <mat-icon>favorite_border</mat-icon>
+
+                }
+
+            </button>
+            <button mat-fab color="warn" (click)="addToCart(product)">
+                @if (isProductInCart(product._id!)) {
+                <mat-icon>remove_shopping_cart</mat-icon>
+                }@else{
+                <mat-icon>add_shopping_cart</mat-icon>
+                }
+
+            </button>
+        </div>
+
+
+    </div>
+</div>

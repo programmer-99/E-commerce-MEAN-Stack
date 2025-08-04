@@ -1,0 +1,72 @@
+<div *ngIf="product" class="container" style="margin-top: 20px;">
+    <div class="image-gallery">
+        <img [src]="mainImage || 'https://picsum.photos/400/240?random=1'" class="main-image" alt="Product" />
+
+        <div class="thumbnails">
+            <img *ngFor="let img of product.images" [src]="img || 'https://picsum.photos/400/240?random=1'"
+                (click)="changeImage(img)" />
+        </div>
+    </div>
+
+    <div class="product-info">
+        <div class="product-title">{{ product.name }}</div>
+        <div class="product-meta">Category ID: {{ product.categoryId }} · Views: 1,230</div>
+        <div class="product-description">{{ product.description }}</div>
+        <div class="price">
+            ${{ product.price - product.discount }} <span style="text-decoration: line-through; color: gray;">${{
+                product.price }}</span>
+        </div>
+
+        @if(isProductInCart(product._id!)){
+            <button class="add-to-cart"  (click)="addToCart(product)"><mat-icon>remove_shopping_cart</mat-icon>
+                Remove from Cart</button>
+
+        }@else {
+            <button class="add-to-cart"  (click)="addToCart(product)"><mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart</button>
+
+        }
+
+        <div class="extra-info">
+            <p><strong>SKU:</strong> {{ product._id }}</p>
+            <p><strong>Featured:</strong> {{ product.isFeatured ? 'Yes' : 'No' }}</p>
+            <p><strong>New:</strong> {{ product.isNewProduct ? 'Yes' : 'No' }}</p>
+            <p><strong>Brand ID:</strong> {{ product.brandId }}</p>
+        </div>
+        <div style="display: flex;">
+            <button mat-fab color="warn" (click)="addToWishList(product)">
+                @if(isInWishList(product)){
+                <mat-icon>favorite</mat-icon>
+
+                }@else{
+                <mat-icon>favorite_border</mat-icon>
+
+                }
+
+            </button>
+            <button mat-fab color="warn" (click)="addToCart(product)">
+                @if (isProductInCart(product._id!)) {
+                <mat-icon>remove_shopping_cart</mat-icon>
+                }@else{
+                <mat-icon>add_shopping_cart</mat-icon>
+                }
+
+            </button>
+        </div>
+    </div>
+</div>
+<div class="new-products" style="padding-right: 200px;
+    padding-left: 200px;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1>Simimalr Products </h1>
+    </div>
+    <div class="flex felx-warp gap-1" style="justify-content: space-around;">
+        @for (product of similarProducts; track $index) {
+        <div class="w-3/12 shadow">
+            <app-product-card [product]="product"></app-product-card>
+        </div>
+
+        }
+
+    </div>
+</div>

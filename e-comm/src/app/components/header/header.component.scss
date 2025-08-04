@@ -1,0 +1,91 @@
+// Variables
+$font-stack: Arial, sans-serif;
+$color-primary: #333;
+$color-secondary: #555;
+$color-bg: #fff;
+$color-bg-menu: #f8f8f8;
+$color-border: #ddd;
+$color-hover-bg: #ddd;
+
+
+header {
+  border-bottom: 1px solid $color-border;
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #2a296b;
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .search-container {
+      margin: 0 20px;
+      width: 500px;
+      position: relative;
+
+      input[type="text"] {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid lighten($color-border, 10%);
+        border-radius: 4px;
+        font-size: 16px;
+
+        &:focus {
+          outline: none;
+          border-color: darken($color-primary, 10%);
+        }
+      }
+    }
+
+    .profile-link {
+      font-size: 16px;
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-color: white;
+        color: #2a296b;
+        background-color: white;
+      }
+    }
+  }
+
+  .category-menu {
+    background-color: $color-bg-menu;
+    padding: 10px 20px;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      gap: 20px;
+
+      li {
+        font-size: 16px;
+
+        a {
+          text-decoration: none;
+          color: $color-secondary;
+          padding: 6px 8px;
+          border-radius: 3px;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: $color-hover-bg;
+          }
+        }
+      }
+    }
+  }
+}

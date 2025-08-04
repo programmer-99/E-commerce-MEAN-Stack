@@ -1,0 +1,23 @@
+<mat-card style="max-width: 400px; margin: 50px auto; padding: 20px;">
+    <h2 style="text-align: center;">Sign Up</h2>
+    <form [formGroup]="registerForm">
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Name</mat-label>
+            <input matInput placeholder="Enter your name" formControlName="name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" placeholder="Enter your email" formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" placeholder="Enter your password" formControlName="password" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!registerForm.valid" (click)="onRegister()">
+            Register
+        </button>
+    </form>
+</mat-card>

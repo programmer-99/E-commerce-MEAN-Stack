@@ -1,0 +1,109 @@
+<div class="cart-container">
+    @if(orderStep==0){
+        <div class="cart-title">Your Shopping Cart</div>
+
+        <div class="cart-items">
+            @for (item of cartItems; track $index) {
+            <div class="cart-item">
+                <div class="item-details">
+                    <img [src]="'https://picsum.photos/400/240?random=' + $index" alt="Product">
+                    <div class="item-info">
+                        <h4>{{ item.product.name }}</h4>
+                        <div class="price">
+                            ${{ getSellingPrice(item) }}
+                            <span style="text-decoration: line-through; color: gray;">
+                                ${{ item.product.price }}
+                            </span>
+                        </div>
+                        <div>
+                            Total: {{getSellingPrice(item) * (item.quantity)}}
+                        </div>
+                    </div>
+                   
+                </div>
+                <div class="item-actions">
+                    <span class="qty-btn" (click)="addToCart(item.product._id!, -1)">−</span>
+                    <span class="qty-value">{{ item.quantity }}</span>
+                    <span class="qty-btn" (click)="addToCart(item.product._id!, 1)">+</span>
+                  </div>
+                  
+            </div>
+            }
+        </div>
+    
+        <div class="cart-summary">
+            <h3>Subtotal: ${{ subtotal }}</h3>
+            <button class="checkout-btn" (click)="checkOut()">Proceed to Checkout</button>
+        </div>
+    }@else if (orderStep==1) {
+        <div class="cart-title">Your Order Address</div>
+
+        <mat-card style="max-width: 400px; margin: 50px auto; padding: 20px;">
+            <form [formGroup]="addressForm">
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>Name</mat-label>
+                    <input matInput placeholder="Enter your name" formControlName="name" />
+                </mat-form-field>
+        
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" placeholder="Enter your email" formControlName="email" />
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>Address 1</mat-label>
+                    <input matInput placeholder="Enter your address" formControlName="address1" />
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>Address 2</mat-label>
+                    <input matInput placeholder="Enter your address" formControlName="address2" />
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>City</mat-label>
+                    <input matInput placeholder="Enter your city" formControlName="city" />
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="w-full">
+                    <mat-label>Pin Code</mat-label>
+                    <input matInput placeholder="Enter your pincode" formControlName="pinCode" />
+                </mat-form-field>
+        
+                
+        
+                <button mat-raised-button color="primary" type="submit" [disabled]="!addressForm.valid" (click)="addAddress()">
+                    Continue
+                </button>
+            </form>
+        </mat-card>
+    }
+    @else if (orderStep == 2) {
+        <div class="cart-title">Your Order Payment</div>
+      
+        <div class="payment-container">
+          <mat-card class="payment-card">
+            <h3>Select Payment Method</h3>
+      
+            <mat-radio-group [(ngModel)]="paymentType" class="payment-options">
+              <mat-radio-button value="cash">Cash on Delivery</mat-radio-button>
+              <mat-radio-button value="card">Credit/Debit Card</mat-radio-button>
+            </mat-radio-group>
+          </mat-card>
+      
+          <button mat-raised-button
+                  color="primary"
+                  class="submit-btn"
+                  type="submit"
+                  [disabled]="!addressForm.valid"
+                  (click)="completeOrder()">
+            Complete Order
+          </button>
+        </div>
+      }
+      
+  
+
+
+
+</div>
